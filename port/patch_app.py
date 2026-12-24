@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 ACT = "Lcom/thinkware/sundo/inavi3d/INavi3DActivity;"
+INAVI = "Lcom/thinkware/sundo/inavi3d/Inavi;"
 MMC = "Lcom/thinkware/sundo/inavi3dservice/MMCModule;"
 CAM = "Lcom/thinkware/sundo/ieve/CamPreviewSurfaceView;"
 COMPAT = "Lcom/thinkware/sundo/inavi3d/port/Compat;"
@@ -149,6 +150,19 @@ def patch_smali(root):
 .end method
 
 .method private surfaceChangedOriginal(Landroid/view/SurfaceHolder;III)V""", 1),
+    ])
+    edit(app / "sundo/inavi3d/Inavi.smali", [
+        (r"^\.method private static _CheckData\(\)I$", rf""".method private static _CheckData()I
+    .locals 1
+
+    invoke-static {{}}, {INAVI}->_CheckDataOriginal()I
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method private static _CheckDataOriginal()I""", 1),
     ])
 
 
