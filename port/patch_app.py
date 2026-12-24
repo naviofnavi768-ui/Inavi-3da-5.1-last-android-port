@@ -163,6 +163,9 @@ def patch_smali(root):
 .end method
 
 .method private static _CheckDataOriginal()I""", 1),
+        # GetDRMString: null SDRM4MMC crashes native CBAuthorizeDRM (strlen(NULL) → SIGSEGV)
+        (r"(    invoke-virtual \{v0\}, \S+/AuthDRM;->GetSDRM4MMC\(\)Ljava/lang/String;\n\n    move-result-object v0)\n(\n    \.line \d+\n    :goto_0\n    return-object v0)",
+         r'\1\n\n    if-nez v0, :goto_0\n\n    const-string v0, ""\2', 1),
     ])
 
 
