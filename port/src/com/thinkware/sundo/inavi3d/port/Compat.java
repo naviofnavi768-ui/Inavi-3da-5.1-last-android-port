@@ -172,4 +172,16 @@ public final class Compat {
         Log.w(TAG, "camera preview failed", e);
         Toast.makeText(context, "이 기기의 카메라에서는 차선이탈 경고를 사용할 수 없습니다.", Toast.LENGTH_LONG).show();
     }
+
+    /** Loads the PVRTC software decoder and hooks glCompressedTexImage2D in libInavi3D.so. */
+    public static void loadPvrtcCompat() {
+        try {
+            System.loadLibrary("pvrtc_compat");
+            initPvrtcCompat();
+        } catch (UnsatisfiedLinkError e) {
+            Log.w(TAG, "PVRTC compat unavailable: " + e.getMessage());
+        }
+    }
+
+    private static native void initPvrtcCompat();
 }

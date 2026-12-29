@@ -21,6 +21,9 @@ apktool -q d -f -o "$tree" "$original"
 mv "$tree/lib/armeabi" "$tree/lib/armeabi-v7a"
 python3 -I "$here/fix_textrel.py" "$tree"/lib/armeabi-v7a/*.so
 
+# PVRTC software decoder for non-PowerVR GPUs.
+cp "$here"/lib/armeabi-v7a/*.so "$tree/lib/armeabi-v7a/"
+
 # App code and manifest.
 python3 -I "$here/patch_app.py" "$tree"
 

@@ -152,6 +152,9 @@ def patch_smali(root):
 .method private surfaceChangedOriginal(Landroid/view/SurfaceHolder;III)V""", 1),
     ])
     edit(app / "sundo/inavi3d/Inavi.smali", [
+        # PVRTC compat: hook glCompressedTexImage2D right after libInavi3D.so is loaded
+        (r"(    invoke-static \{v3\}, Ljava/lang/System;->loadLibrary\(Ljava/lang/String;\)V\n)(    :try_end_0)",
+         rf"\1\n    invoke-static {{}}, {COMPAT}->loadPvrtcCompat()V\n\n\2", 1),
         (r"^\.method private static _CheckData\(\)I$", rf""".method private static _CheckData()I
     .locals 1
 
